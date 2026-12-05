@@ -187,10 +187,8 @@ fn parse_pbp_table(
                         event.win_expectancy_after = Some(pct / Decimal::from(100));
                     }
                 }
-                "play_desc" => {
-                    if !value.is_empty() {
-                        event.play_description = Some(value);
-                    }
+                "play_desc" if !value.is_empty() => {
+                    event.play_description = Some(value);
                 }
                 _ => {}
             }

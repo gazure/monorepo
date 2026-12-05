@@ -44,7 +44,7 @@ pub fn AdjustSection(pools: Vec<Pool>, exchanges: Vec<Exchange>, on_change: Even
     // Swapping across rings would splice them into one, so the second dropdown
     // offers only the first person's own ring. In `Grand` mode that is everyone,
     // which is the common case; in `Multiple` mode it keeps the rings intact.
-    let rings = draw.as_ref().map(Exchange::cycles).unwrap_or_default();
+    let rings = draw.as_ref().map_or_default(Exchange::cycles);
     let ring_of_a: Vec<String> = rings
         .iter()
         .find(|ring| ring.iter().any(|name| *name == a()))
@@ -52,7 +52,7 @@ pub fn AdjustSection(pools: Vec<Pool>, exchanges: Vec<Exchange>, on_change: Even
         .unwrap_or_default();
     let partners: Vec<String> = ring_of_a.iter().filter(|name| **name != a()).cloned().collect();
 
-    let everyone: Vec<String> = draw.as_ref().map(|d| d.participants.clone()).unwrap_or_default();
+    let everyone: Vec<String> = draw.as_ref().map_or_default(|d| d.participants.clone());
     let ready = !a().is_empty() && !b().is_empty() && a() != b();
 
     let mut reset = move || {

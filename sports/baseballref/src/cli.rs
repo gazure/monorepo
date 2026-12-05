@@ -303,7 +303,7 @@ pub async fn handle_command(command: BaseballCommands) -> anyhow::Result<()> {
                     line.pitch_order,
                     line.player_name,
                     line.decision.as_deref().unwrap_or(""),
-                    line.ip.map(|ip| ip.to_string()).unwrap_or_default(),
+                    line.ip.map_or_default(|ip| ip.to_string()),
                     line.so.unwrap_or(0),
                     line.er.unwrap_or(0)
                 );

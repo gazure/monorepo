@@ -24,8 +24,9 @@ impl AppMeta {
         Self::new(app, region, host)
     }
 
+    #[must_use]
     pub fn with_app_name(mut self, app: impl AsRef<str>) -> Self {
-        self.app = app.as_ref().to_owned();
+        app.as_ref().clone_into(&mut self.app);
         self
     }
 }

@@ -1,14 +1,10 @@
-use std::collections::HashSet;
-
 use dioxus::prelude::*;
 
 use super::current_year;
 use crate::{
     app::Route,
-    auth::Role,
-    components::CycleBoard,
     model::{Exchange, Pool},
-    server, storage,
+    server,
 };
 
 #[component]
@@ -32,30 +28,6 @@ pub fn Home() -> Element {
 
 #[component]
 fn HomeBody(year: i32, pools: Vec<Pool>, draws: Vec<Exchange>) -> Element {
-    // Same rule as the pool page: a "revision 5" badge tells a viewer there are
-    // earlier draws they cannot see, which is exactly what hiding them is meant
-    // to avoid.
-    let role = use_resource(server::my_role);
-    let is_manager = matches!(&*role.read(), Some(Ok(Role::Manager)));
-
-    // Which draws this browser has already sat through.
-    //
-    // `None` until the browser has been consulted. Local storage cannot be read
-    // while rendering on the server, so the first paint must show no rings at
-    // all — otherwise the front page hands over every name before the pool
-    // page's gate ever gets the chance to offer the ceremony.
-    let mut watched = use_signal(|| None::<HashSet<i32>>);
-    let drawn: Vec<i32> = draws.iter().filter(|d| !d.pairings.is_empty()).map(|d| d.id).collect();
-
-    use_effect(move || {
-        let seen = drawn.iter().copied().filter(|id| storage::has_watched(*id)).collect();
-        watched.set(Some(seen));
-    });
-
-    // Reads the signal rather than caching a bool, so the rings appear as soon
-    // as the effect has run.
-    let is_revealed = move |id: i32| watched.read().as_ref().is_some_and(|seen| seen.contains(&id));
-
     rsx! {
         header { class: "hero",
             div { class: "hero-copy",

@@ -44,7 +44,7 @@ pub(super) fn parse_pitches(seq: &str) -> Vec<Pitch> {
 /// One letter-carrying chip per pitch; identity is never color-alone.
 #[component]
 pub(super) fn PitchChips(sequence: Option<String>) -> Element {
-    let pitches = sequence.as_deref().map(parse_pitches).unwrap_or_default();
+    let pitches = sequence.as_deref().map_or_default(parse_pitches);
     if pitches.is_empty() {
         return rsx! {};
     }

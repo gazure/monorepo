@@ -172,9 +172,7 @@ mod test {
     use super::*;
 
     fn fill_row(board: &mut Board, y: usize) {
-        for x in 0..COLS {
-            board.cells[y][x] = Some(PieceKind::O);
-        }
+        board.cells[y] = [Some(PieceKind::O); COLS];
     }
 
     #[test]
@@ -244,12 +242,9 @@ mod test {
 
     #[test]
     fn rotation_fails_when_boxed_in_on_every_side() {
-        let mut board = Board::default();
-        for y in 0..ROWS {
-            for x in 0..COLS {
-                board.cells[y][x] = Some(PieceKind::O);
-            }
-        }
+        let mut board = Board {
+            cells: [[Some(PieceKind::O); COLS]; ROWS],
+        };
         // Carve out exactly the two cells a vertical I would need, and nothing else.
         board.cells[5][4] = None;
         board.cells[6][4] = None;
