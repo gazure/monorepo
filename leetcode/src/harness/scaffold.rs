@@ -33,7 +33,7 @@ pub fn render_module(question: &Question) -> anyhow::Result<String> {
 
     let doc = doc_comment(id, question, content_html);
     let uses = support_uses(&code);
-    let fn_name = meta.as_ref().map(|m| camel_to_snake(&m.name)).unwrap_or_default();
+    let fn_name = meta.as_ref().map_or_default(|m| camel_to_snake(&m.name));
     let example_tests = parse::build_example_tests(content_html, meta.as_ref());
     let tests = render_tests(&example_tests, &fn_name, &question.example_testcase_list);
 

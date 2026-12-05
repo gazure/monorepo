@@ -22,33 +22,33 @@ categories = []
 version = "0.1.0"
 repository = "https://github.com/gazure/monorepo"
 edition = "2024"
-rust-version = "1.94"
+rust-version = "1.100.1"
 keywords = []
 license = "MIT or Apache-2.0"
 
 [workspace.dependencies]
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 axum = "0.8.9"
 bevy = { version = "0.19.0" }
 bevy-inspector-egui = "0.37.0"
 chrono = { version = "0.4.45", features = ["serde", "wasmbind"] }
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 console_error_panic_hook = "0.1"
 dioxus = { version = "0.8.0-alpha.0" }
-ego-tree = "0.11.0"
+ego-tree = "0.11.1"
 fastrand = "2.5.0"
 futures-util = "0.3"
 gloo-timers = { version = "0.4", features = ["futures"] }
-opentelemetry = "0.32.0"
-opentelemetry_sdk = { version = "0.32.1", features = ["rt-tokio"] }
-opentelemetry-otlp = { version = "0.32.0", default-features = false, features = [
+opentelemetry = "0.33.1"
+opentelemetry_sdk = { version = "0.33.1", features = ["rt-tokio"] }
+opentelemetry-otlp = { version = "0.33.1", default-features = false, features = [
     "grpc-tonic",
     "trace",
 ] }
-postgresql_embedded = { version = "0.21.0", features = ["bundled"] }
-rand = "0.10.2"
+postgresql_embedded = { version = "0.22.0", features = ["bundled"] }
+rand = "0.10.4"
 rand_chacha = "0.10.0"
-regex = "1.13.1"
+regex = "1.13.2"
 reqwest = { version = "0.13.5", features = [
     "form",
     "json",
@@ -57,10 +57,10 @@ reqwest = { version = "0.13.5", features = [
     "default-tls",
 ] }
 rust_decimal = { version = "1.43.0", features = ["db-postgres", "serde"] }
-scraper = "0.27.0"
+scraper = "0.29.0"
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0"
-sqlx = { version = "0.9.0", features = [
+sqlx = { version = "0.9.1", features = [
     "chrono",
     "uuid",
     "postgres",
@@ -68,12 +68,12 @@ sqlx = { version = "0.9.0", features = [
     "sqlx-toml",
     "rust_decimal",
 ] }
-thiserror = "2.0.20"
-toml = "1.1.6+spec-1.1.0"
-tokio = { version = "1.53.1", features = ["full", "tracing"] }
+thiserror = "2.0.21"
+toml = "1.2.3"
+tokio = { version = "1.54.1", features = ["full", "tracing"] }
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
-tracing-opentelemetry = "0.33.0"
+tracing-opentelemetry = "0.34.0"
 web-sys = { version = "0.3" }
 
 # Define common profiles for all workspace members

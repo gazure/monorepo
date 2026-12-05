@@ -1,7 +1,7 @@
 use dioxus::prelude::*;
 
 use crate::{
-    components::*,
+    components::{GradientHeading, NavLink, PrimaryButton, SecondaryButton, SocialLink},
     pages::{About, Blog, Projects},
 };
 

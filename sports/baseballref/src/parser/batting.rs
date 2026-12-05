@@ -175,10 +175,8 @@ fn parse_batting_table(table: scraper::ElementRef<'_>, team_code: &str) -> Resul
                 "re24_bat" => line.re24 = parse_decimal(&value),
                 "PO" => line.po = parse_int(&value),
                 "A" => line.a = parse_int(&value),
-                "details" => {
-                    if !value.is_empty() {
-                        line.details = Some(value);
-                    }
+                "details" if !value.is_empty() => {
+                    line.details = Some(value);
                 }
                 _ => {}
             }

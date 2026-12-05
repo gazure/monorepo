@@ -97,6 +97,7 @@ pub fn init_test() {
 }
 
 /// Configuration builder for more complex setups
+#[allow(clippy::struct_excessive_bools)] // independent builder toggles, not a state machine
 pub struct LoggingConfig {
     filter: Option<String>,
     format: LogFormat,
@@ -132,45 +133,54 @@ impl Default for LoggingConfig {
 }
 
 impl LoggingConfig {
+    #[must_use]
     pub fn new() -> Self {
         Self::default()
     }
 
+    #[must_use]
     pub fn with_filter<S: Into<String>>(mut self, filter: S) -> Self {
         self.filter = Some(filter.into());
         self
     }
 
+    #[must_use]
     pub fn with_format(mut self, format: LogFormat) -> Self {
         self.format = format;
         self
     }
 
+    #[must_use]
     pub fn show_target(mut self, show: bool) -> Self {
         self.show_target = show;
         self
     }
 
+    #[must_use]
     pub fn show_level(mut self, show: bool) -> Self {
         self.show_level = show;
         self
     }
 
+    #[must_use]
     pub fn show_file(mut self, show: bool) -> Self {
         self.show_file = show;
         self
     }
 
+    #[must_use]
     pub fn show_line_number(mut self, show: bool) -> Self {
         self.show_line_number = show;
         self
     }
 
+    #[must_use]
     pub fn show_thread_names(mut self, show: bool) -> Self {
         self.show_thread_names = show;
         self
     }
 
+    #[must_use]
     pub fn ansi_colors(mut self, enabled: bool) -> Self {
         self.ansi_colors = enabled;
         self
@@ -236,7 +246,7 @@ impl LoggingConfig {
 }
 
 /// Initialize logging for development with pretty printing
-/// Uses RUST_LOG environment variable if set, otherwise defaults to info level
+/// Uses `RUST_LOG` environment variable if set, otherwise defaults to info level
 #[cfg(not(target_arch = "wasm32"))]
 pub fn init_dev() {
     LoggingConfig::new()

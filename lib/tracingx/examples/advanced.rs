@@ -24,7 +24,7 @@ struct Order {
 
 fn main() {
     let args: Vec<String> = env::args().collect();
-    let mode = args.get(1).map(|s| s.as_str()).unwrap_or("json");
+    let mode = args.get(1).map_or("json", String::as_str);
 
     match mode {
         "json" => {
@@ -76,7 +76,7 @@ fn main() {
     demonstrate_logging();
     demonstrate_structured_logging();
     demonstrate_error_handling();
-    demonstrate_async_context().unwrap();
+    demonstrate_async_context();
 }
 
 fn demonstrate_logging() {
@@ -195,7 +195,7 @@ impl std::error::Error for RiskyError {
     }
 }
 
-fn demonstrate_async_context() -> Result<(), Box<dyn std::error::Error>> {
+fn demonstrate_async_context() {
     use std::{
         future::Future,
         pin::Pin,
@@ -211,13 +211,13 @@ fn demonstrate_async_context() -> Result<(), Box<dyn std::error::Error>> {
         type Output = String;
 
         fn poll(mut self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<Self::Output> {
-            if !self.completed {
+            if self.completed {
+                info!("Async operation completed");
+                Poll::Ready("Success".to_string())
+            } else {
                 debug!("Async operation in progress");
                 self.completed = true;
                 Poll::Pending
-            } else {
-                info!("Async operation completed");
-                Poll::Ready("Success".to_string())
             }
         }
     }
@@ -229,6 +229,4 @@ fn demonstrate_async_context() -> Result<(), Box<dyn std::error::Error>> {
         tracingx::Instrument::instrument(operation, tracingx::info_span!("async_operation", task_id = 42));
 
     info!("Async context demonstrated (without actual async runtime)");
-
-    Ok(())
 }
