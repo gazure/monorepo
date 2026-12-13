@@ -1,6 +1,11 @@
 use std::collections::HashSet;
 
-use bevy::prelude::*;
+use bevy::{
+    picking::hover::Hovered,
+    prelude::*,
+    ui::Pressed,
+    ui_widgets::{Activate, Button},
+};
 
 use super::{
     components::{
@@ -118,6 +123,7 @@ fn spawn_hud(commands: &mut Commands) {
                 parent
                     .spawn((
                         Button,
+                        Hovered::default(),
                         Node {
                             padding: UiRect::axes(Val::Px(18.0), Val::Px(12.0)),
                             ..default()
@@ -159,17 +165,15 @@ pub fn setup(mut commands: Commands) {
     commands.insert_resource(SimulationState::default());
 }
 
-#[expect(clippy::type_complexity)]
+/// Observer for the HUD buttons: `ui_widgets::Button` triggers [`Activate`]
+/// when a press is released over it (or on Enter/Space while focused).
 pub fn handle_hud_buttons(
-    interaction_query: Query<(&Interaction, &HudAction), (Changed<Interaction>, With<Button>)>,
+    activate: On<Activate>,
+    action_query: Query<&HudAction>,
     mut grid_query: Query<&mut Grid, With<ActiveGrid>>,
     mut state: ResMut<SimulationState>,
 ) {
-    for (interaction, action) in &interaction_query {
-        if *interaction != Interaction::Pressed {
-            continue;
-        }
-
+    if let Ok(action) = action_query.get(activate.entity) {
         match action {
             HudAction::TogglePause => {
                 state.paused = !state.paused;
@@ -391,7 +395,7 @@ pub fn handle_mouse_input(
     mouse_button: Res<ButtonInput<MouseButton>>,
     windows: Query<&Window>,
     camera_query: Query<(&Camera, &GlobalTransform)>,
-    button_query: Query<&Interaction, With<Button>>,
+    button_query: Query<(&Hovered, Has<Pressed>), With<Button>>,
     mut grid_query: Query<&mut Grid, With<ActiveGrid>>,
     state: Res<SimulationState>,
 ) {
@@ -406,7 +410,7 @@ pub fn handle_mouse_input(
     }
 
     // Don't draw cells through HUD buttons
-    if button_query.iter().any(|i| *i != Interaction::None) {
+    if button_query.iter().any(|(hovered, pressed)| hovered.get() || pressed) {
         return;
     }
 
@@ -464,7 +468,7 @@ pub struct TouchGesture {
 /// short tap draws a cell (mirroring a mouse click).
 pub fn handle_touch_input(
     touches: Res<Touches>,
-    button_query: Query<&Interaction, With<Button>>,
+    button_query: Query<(&Hovered, Has<Pressed>), With<Button>>,
     mut camera_query: Query<(&Camera, &GlobalTransform, &mut Transform)>,
     mut grid_query: Query<&mut Grid, With<ActiveGrid>>,
     state: Res<SimulationState>,
@@ -474,9 +478,9 @@ pub fn handle_touch_input(
         return;
     };
 
-    // Bevy's UI focus system has already run this frame, so a touch that
-    // landed on a HUD button shows up as a pressed interaction here.
-    if touches.any_just_pressed() && button_query.iter().any(|i| *i != Interaction::None) {
+    // Picking runs in PreUpdate, so a touch that landed on a HUD button has
+    // already marked it `Pressed` (and `Hovered`) by the time this runs.
+    if touches.any_just_pressed() && button_query.iter().any(|(hovered, pressed)| hovered.get() || pressed) {
         gesture.started_on_ui = true;
     }
 

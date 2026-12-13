@@ -96,4 +96,9 @@ jobs:
       # that used to run first — that step was re-reporting the same type errors
       # for an extra ~25s on a warm cache.
       - name: clippy
+        # postgresql_embedded's `bundled` build script lists releases through
+        # the GitHub API. Unauthenticated, that shares the runner IP's 60/hr
+        # limit and fails with 403; postgresql_archive sends GITHUB_TOKEN if set.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: cargo clippy --profile ci --workspace --all-targets --all-features
