@@ -14,6 +14,7 @@ pub struct GamePlugin;
 impl Plugin for GamePlugin {
     fn build(&self, app: &mut App) {
         app.add_systems(OnEnter(GameState::Playing), systems::setup)
+            .add_observer(systems::handle_hud_buttons)
             .add_systems(
                 Update,
                 (
@@ -23,7 +24,6 @@ impl Plugin for GamePlugin {
                     systems::process_chunk_operations,
                     systems::handle_mouse_input,
                     systems::handle_touch_input,
-                    systems::handle_hud_buttons,
                     systems::update_grid,
                 )
                     .run_if(in_state(GameState::Playing)),
